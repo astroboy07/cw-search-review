@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tests — O4a Continuous-Wave Search</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="tests">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-title" href="index.html">O4a Continuous-Wave Search</a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html">Overview</a>
+          <a href="status.html">Status</a>
+          <a href="method.html">Method</a>
+          <a href="results.html">Results</a>
+          <a href="tests.html" aria-current="page">Tests</a>
+          <a href="credits.html">Data</a>
+        </nav>
+        <span class="update-meta" data-update-badge>Update 3 · 2026-12-27</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Signal-recovery tests</h1>
+      <p class="lead">
+        Two tests check the search on real O4a data: LIGO&rsquo;s four hardware injections in the pilot range,
+        and 1,010 weak artificial signals hidden in the raw data before cleaning.
+      </p>
+    </header>
+
+    <!-- Section 1: Hardware Injections (3.5) -->
+    <section class="prose">
+      <h2>LIGO hardware injections (P10, P11, P05, P03)</h2>
+      <p>
+        LIGO adds known artificial continuous-wave signals by moving the detector mirrors. Four of them fall in
+        the pilot range (P10, P11, P05, P03) and are subtracted during band preparation for the main search.
+      </p>
+      <p>
+        In a separate test, the four signals were left in the data and the search was run on the one or two sky
+        patches around each one, blind inside the patch. It found all four within 0.01 &mu;Hz and about 0.001&deg;,
+        recovering 95 to 98% of the <i>2F</i> present in its searched data.
+      </p>
+      <div class="scope-note">
+        <p>
+          This test searched only the one or two sky patches around each injection (blind inside the patch);
+          <strong>it was not an all-sky search</strong>.
+        </p>
+        <p class="wip-note">This is work in progress and has not been peer reviewed.</p>
+      </div>
+    </section>
+
+    <section class="figure-block wide">
+      <div class="figure-head">
+        <h3 class="figure-title">Recovered <i>2F</i> for the four hardware injections</h3>
+        <div class="figure-controls">
+          <div class="seg-group" role="group" aria-label="Comparison view">
+            <button type="button" class="seg-btn is-active" data-inj-mode="searched">Searched data vs. found</button>
+            <button type="button" class="seg-btn" data-inj-mode="cleaning">Include before line cleaning</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-legend">
+        <span class="legend-item"><span class="swatch-bar-inj"></span> Found by search</span>
+        <span class="legend-item"><span class="swatch-bar-sec"></span> In searched data (after line cleaning)</span>
+        <span class="legend-item"><span class="swatch-bar-ter"></span> Before line cleaning (second view)</span>
+      </div>
+
+      <div class="plot-stage" id="hw-inj-chart-stage"></div>
+    </section>
+
+    <section class="wide">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Signal</th>
+              <th class="num">Mid-run freq (Hz)</th>
+              <th class="num">2F found</th>
+              <th class="num">2F in searched data</th>
+              <th class="num">Share recovered</th>
+              <th class="num">2F before line cleaning</th>
+              <th class="num">Runs</th>
+              <th class="num">Freq error (&mu;Hz)</th>
+              <th class="num">Sky error (&deg;)</th>
+            </tr>
+          </thead>
+          <tbody id="hw-inj-tbody">
+            <tr><td colspan="9">Loading hardware injections&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose" style="margin-top: 1.25rem;">
+      <p>
+        P05 and P10 are loud enough that our line cleaning mistakes part of them for steady detector noise
+        lines, which puts their <i>2F</i> in the searched data well below what it was before that step (last
+        columns of the table). Weak signals behave differently, as shown below.
+      </p>
+      <p>
+        A fifth hardware injection in 20 to 110 Hz, P12 (36.86 to 36.99 Hz), was not subtracted because its
+        spin-down is about 20 times outside the searched range.
+      </p>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- Section 2: Hidden Weak Signals (3.5b) -->
+    <section class="prose">
+      <h2>Hidden weak signals in real data</h2>
+      <p>
+        Before running the pilot we asked whether our own data cleaning destroys weak signals. To test this,
+        1,010 artificial signals were hidden in the real raw O4a data across 26 frequency bands between 20 and
+        110 Hz, taken through the full cleaning steps, and searched for like the real data.
+      </p>
+      <div class="scope-note">
+        <p>
+          Many of the 26 bands were chosen because they are difficult (near detector lines or raised noise), so
+          <strong>this is not an average over the pilot</strong>. As above, the search looked only at the sky
+          patch around each signal, blind inside it (not an all-sky search). Real data above 110 Hz have not
+          been tested yet.
+        </p>
+        <p class="wip-note">This is work in progress and has not been peer reviewed.</p>
+      </div>
+
+      <h3>Signals with expected <i>2F</i> &ge; 110 (883 signals)</h3>
+      <p>
+        Among the 883 signals strong enough to have a fair chance of surviving (expected <i>2F</i> of 110 or
+        more), the cleaning steps cost 0.8 &plusmn; 0.5% of the signals:
+      </p>
+      <table class="spec-table wide-kv">
+        <tbody id="hidden-summary-tbody">
+          <tr><th>Status</th><td>Loading summary&hellip;</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 1rem;">
+        The row &ldquo;added after cleaning, at original strength&rdquo; (766 of 883) adds the signals after
+        cleaning at their original strength; it also includes the unavoidable loss from noisier stretches of data.
+      </p>
+    </section>
+
+    <section class="figure-block wide">
+      <div class="figure-head">
+        <h3 class="figure-title">Share of hidden weak signals found vs. expected <i>2F</i></h3>
+        <div class="figure-controls">
+          <label class="check-label">
+            <input type="checkbox" id="toggle-full-strength"> Show added after cleaning (original strength)
+          </label>
+        </div>
+      </div>
+
+      <div class="figure-legend">
+        <span class="legend-item"><span class="swatch-line-solid-inj"></span> Hidden in raw data, before cleaning</span>
+        <span class="legend-item"><span class="swatch-line-dashed-quiet"></span> Added after cleaning, same SNR</span>
+        <span class="legend-item"><span class="swatch-line-dotted-muted"></span> Added after cleaning, original strength (optional)</span>
+      </div>
+
+      <div class="plot-stage" id="hidden-sig-chart-stage">
+        <div class="plot-tooltip" id="hidden-sig-tooltip"></div>
+      </div>
+      <p class="figure-caption">
+        Fig. 2 — Fraction of signals found in each expected-<i>2F</i> bin (number of signals <i>n</i> shown under each
+        bin label). Across all 1,010 trials with no signal added, 0 chance matches were found.
+      </p>
+    </section>
+
+    <section class="wide">
+      <div class="table-meta">
+        <span>Breakdown by expected <i>2F</i> bin (1,010 signals in 26 bands)</span>
+        <span><a href="data/hidden_signals_by_strength.csv">hidden_signals_by_strength.csv</a> &middot; <a href="data/hidden_signals.csv">hidden_signals.csv</a></span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="num">Expected 2F bin</th>
+              <th class="num">Signals</th>
+              <th class="num">Hidden in raw data</th>
+              <th class="num">After cleaning (same SNR)</th>
+              <th class="num">After cleaning (original strength)</th>
+              <th class="num">No signal added</th>
+            </tr>
+          </thead>
+          <tbody id="hidden-sig-tbody">
+            <tr><td colspan="6">Loading strength bins&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>O4a continuous gravitational-wave pilot search</span>
+      <span>This is work in progress and has not been peer reviewed · <span data-update-badge>Update 3 · 2026-12-27</span></span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

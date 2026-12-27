@@ -1,0 +1,5 @@
+name,freq_mid_run_hz,twof_found,twof_in_searched_data,twof_before_line_cleaning,runs_that_found_it,runs_total,freq_error_uhz,sky_error_deg
+P10,26.3208,2516,2634,6509,13,16,-0.004,0.001
+P11,31.4246,881,929,946,16,16,-0.009,0.001
+P05,52.8083,2147,2242,9510,10,16,-0.006,0.001
+P03,108.8572,1256,1288,1295,16,16,-0.009,0.001

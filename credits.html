@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Data &amp; Credits — O4a Continuous-Wave Search</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="credits">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-title" href="index.html">O4a Continuous-Wave Search</a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html">Overview</a>
+          <a href="status.html">Status</a>
+          <a href="method.html">Method</a>
+          <a href="results.html">Results</a>
+          <a href="tests.html">Tests</a>
+          <a href="credits.html" aria-current="page">Data</a>
+        </nav>
+        <span class="update-meta" data-update-badge>Update 3 · 2026-12-27</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Data and credits</h1>
+      <p class="lead">
+        Open-data acknowledgements, references, software, and the summary files behind this site.
+      </p>
+    </header>
+
+    <section class="prose">
+      <h2>GWOSC acknowledgement</h2>
+      <p>
+        This pilot uses public LIGO Hanford (H1) and Livingston (L1) O4a strain data from the
+        <a href="https://gwosc.org/acknowledgement/" target="_blank" rel="noopener">Gravitational Wave Open Science Center (GWOSC)</a>.
+      </p>
+      <blockquote class="ack-quote">
+        This research has made use of data or software obtained from the Gravitational Wave Open Science Center
+        (gwosc.org), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA. This
+        material is based upon work supported by NSF&rsquo;s LIGO Laboratory which is a major facility fully funded
+        by the National Science Foundation, as well as the Science and Technology Facilities Council (STFC) of the
+        United Kingdom, the Max-Planck-Society (MPS), and the State of Niedersachsen/Germany for support of the
+        construction of Advanced LIGO and construction and operation of the GEO600 detector. Additional support for
+        Advanced LIGO was provided by the Australian Research Council.
+      </blockquote>
+
+      <h3>Open-data papers</h3>
+      <ul class="plain-list">
+        <li>
+          A. G. Abac et al. (LIGO Scientific Collaboration, Virgo Collaboration, and KAGRA Collaboration),
+          <em>Open Data from LIGO, Virgo, and KAGRA through the First Part of the Fourth Observing Run</em>,
+          The Astrophysical Journal, 1004, 232 (2026),
+          <a href="https://doi.org/10.3847/1538-4357/ae2113" target="_blank" rel="noopener">doi:10.3847/1538-4357/ae2113</a>,
+          <a href="https://arxiv.org/abs/2508.18079" target="_blank" rel="noopener">arXiv:2508.18079</a>.
+        </li>
+        <li>
+          R. Abbott et al. (LIGO Scientific Collaboration, Virgo Collaboration, and KAGRA Collaboration),
+          <em>Open data from the third observing run of LIGO, Virgo, KAGRA and GEO</em>,
+          The Astrophysical Journal Supplement Series, 267, 29 (2023),
+          <a href="https://doi.org/10.3847/1538-4365/acdc9f" target="_blank" rel="noopener">doi:10.3847/1538-4365/acdc9f</a>.
+        </li>
+      </ul>
+
+      <h2>Software</h2>
+      <ul class="plain-list">
+        <li>
+          <code>strainer</code> — data cleaning, glitch removal, and frequency-band splitting:
+          <a href="https://github.com/astroboy07/strainer" target="_blank" rel="noopener">github.com/astroboy07/strainer</a>.
+        </li>
+        <li>
+          <code>rustyprune</code> — Rust and CUDA hierarchical-pruning search program run on NVIDIA L40S and H200 GPUs.
+        </li>
+      </ul>
+
+      <h2>Summary files</h2>
+      <table class="spec-table">
+        <tbody>
+          <tr>
+            <th><a href="data/status.json"><code>status.json</code></a></th>
+            <td>Current update number, date, headline, and search stages.</td>
+          </tr>
+          <tr>
+            <th><a href="data/pilot_totals.json"><code>pilot_totals.json</code></a></th>
+            <td>Totals for the completed 20–110 Hz pilot run.</td>
+          </tr>
+          <tr>
+            <th><a href="data/bands.csv"><code>bands.csv</code></a></th>
+            <td>One row per frequency band (538 bands).</td>
+          </tr>
+          <tr>
+            <th><a href="data/patch_histogram.csv"><code>patch_histogram.csv</code></a></th>
+            <td>Loudest-<i>2F</i> histogram of sky patches in steps of 1, quiet and loud bands separated.</td>
+          </tr>
+          <tr>
+            <th><a href="data/hardware_injections.csv"><code>hardware_injections.csv</code></a></th>
+            <td>Recovery metrics for P10, P11, P05, and P03.</td>
+          </tr>
+          <tr>
+            <th><a href="data/hidden_signals_by_strength.csv"><code>hidden_signals_by_strength.csv</code></a></th>
+            <td>Hidden weak-signal counts grouped by expected <i>2F</i> bin (1,010 signals in 26 bands).</td>
+          </tr>
+          <tr>
+            <th><a href="data/hidden_signals.csv"><code>hidden_signals.csv</code></a></th>
+            <td>Individual outcomes for all 1,010 hidden weak test signals.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>O4a continuous gravitational-wave pilot search</span>
+      <span>This is work in progress and has not been peer reviewed · <span data-update-badge>Update 3 · 2026-12-27</span></span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

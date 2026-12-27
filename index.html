@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>O4a Continuous-Wave Search — Pilot Review</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-title" href="index.html">O4a Continuous-Wave Search</a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" aria-current="page">Overview</a>
+          <a href="status.html">Status</a>
+          <a href="method.html">Method</a>
+          <a href="results.html">Results</a>
+          <a href="tests.html">Tests</a>
+          <a href="credits.html">Data</a>
+        </nav>
+        <span class="update-meta" data-update-badge>Update 3 · 2026-12-27</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="page-header">
+      <p class="page-kicker">LIGO O4a pilot · 20 to 110 Hz</p>
+      <h1>All-sky search for continuous gravitational waves</h1>
+      <p class="lead">
+        We look for continuous gravitational waves — very weak, nearly constant tones from spinning neutron
+        stars that are not perfectly round — in public LIGO Hanford (H1) and Livingston (L1) data from all of
+        observing run O4a (246 days). Because the sky position is unknown, the whole sky is searched while
+        combining the entire run coherently in phase. This pilot covers 20 to 110 Hz and spin-downs from
+        &minus;3&times;10<sup>&minus;10</sup> to +1&times;10<sup>&minus;11</sup> Hz/s.
+      </p>
+    </header>
+
+    <section class="stats-strip wide" aria-label="Pilot search totals">
+      <div class="stat-cell">
+        <div class="stat-value" id="stat-freq-value">20–110.1 Hz</div>
+        <div class="stat-label" id="stat-freq-label">538 frequency bands, no gaps</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value" id="stat-patches-value">4,728,176</div>
+        <div class="stat-label" id="stat-patches-label">sky patches searched (0 failed)</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value" id="stat-quiet-value">505 / 538</div>
+        <div class="stat-label" id="stat-quiet-label">bands below 2F = 143</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-value" id="stat-gpu-value">2,301 GPU-h</div>
+        <div class="stat-label" id="stat-gpu-label">17.2 h wall-clock (2026-12-26 to 2026-12-27)</div>
+      </div>
+    </section>
+
+    <section class="status-note" aria-label="Current result">
+      <p class="status-note-headline" id="home-headline">Pilot search from 20 to 110 Hz complete. Candidates are not yet checked.</p>
+      <p id="home-result">505 of 538 bands have no candidate at or above 2F = 143. In the other 33 the loud candidates look like detector noise lines.</p>
+      <p>
+        The pilot search is complete. At first look all loud candidates look like detector noise. The checks
+        that would confirm this are still to come. <a href="results.html">Inspect the pilot results &rarr;</a>
+      </p>
+      <p class="wip-note">This is work in progress and has not been peer reviewed.</p>
+    </section>
+
+    <section class="prose">
+      <h2>Pilot parameters</h2>
+      <table class="spec-table">
+        <tbody>
+          <tr>
+            <th>Data</th>
+            <td>Public LIGO data from GWOSC: Hanford (H1) and Livingston (L1), all of O4a (246 days)</td>
+          </tr>
+          <tr>
+            <th>Search range</th>
+            <td>20 to 110 Hz; spin-down &minus;3&times;10<sup>&minus;10</sup> to +1&times;10<sup>&minus;11</sup> Hz/s</td>
+          </tr>
+          <tr>
+            <th>Frequency &amp; sky split</th>
+            <td>538 bands and 4,728,176 overlapping sky patches (radius 5.0&deg; at 20 Hz to 0.9&deg; at 110 Hz)</td>
+          </tr>
+          <tr>
+            <th>Software &amp; hardware</th>
+            <td><code>rustyprune</code> (Rust and CUDA), run on NVIDIA L40S and H200 GPUs</td>
+          </tr>
+          <tr>
+            <th>Compute cost</th>
+            <td>2,301 GPU-hours; 17 hours wall-clock (26 to 27 December 2026)</td>
+          </tr>
+          <tr>
+            <th>Reference epoch</th>
+            <td>Source frequencies at the Sun&rsquo;s centre-of-mass frame, GPS time 1378822604 (mid-run)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>O4a continuous gravitational-wave pilot search</span>
+      <span>This is work in progress and has not been peer reviewed · <span data-update-badge>Update 3 · 2026-12-27</span></span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

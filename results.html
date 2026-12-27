@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Results — O4a Continuous-Wave Search</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="results">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-title" href="index.html">O4a Continuous-Wave Search</a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html">Overview</a>
+          <a href="status.html">Status</a>
+          <a href="method.html">Method</a>
+          <a href="results.html" aria-current="page">Results</a>
+          <a href="tests.html">Tests</a>
+          <a href="credits.html">Data</a>
+        </nav>
+        <span class="update-meta" data-update-badge>Update 3 · 2026-12-27</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="page-header">
+      <p class="page-kicker">First look · 20 to 110 Hz</p>
+      <h1>Pilot results</h1>
+      <p class="lead">
+        The pilot search is complete. Every patch across all 538 frequency bands was searched, with no failures
+        and no frequency gaps. At first look all loud candidates look like detector noise. The checks that would
+        confirm this are still to come.
+      </p>
+    </header>
+
+    <section class="prose">
+      <p>
+        Out of 538 bands, 505 have no candidate at or above <i>2F</i> = 143. In the remaining 33 bands,
+        the loud candidates look like detector noise lines: in 32 of them the loudest candidate lies within
+        7&deg; of an ecliptic pole, and the last one (37.878 Hz, band 101) sits beside a very strong line at
+        37.882 Hz (band 102) and is probably the same line. The loudest candidate overall is
+        <i>2F</i> = 632.1 at 28.42 Hz. The four subtracted hardware injections left nothing behind at their frequencies.
+      </p>
+      <p class="wip-note">This is work in progress and has not been peer reviewed.</p>
+    </section>
+
+    <section class="figure-block wide">
+      <div class="figure-head">
+        <h3 class="figure-title">Loudest <i>2F</i> in each frequency band</h3>
+        <div class="figure-controls">
+          <div class="seg-group" role="group" aria-label="Y-axis scale">
+            <button type="button" class="seg-btn is-active" data-scatter-mode="full">Full</button>
+            <button type="button" class="seg-btn" data-scatter-mode="zoom">105–220</button>
+            <button type="button" class="seg-btn" data-scatter-mode="log">Log</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-legend">
+        <span class="legend-item"><span class="swatch swatch-quiet"></span> Quiet bands (505)</span>
+        <span class="legend-item"><span class="swatch swatch-loud"></span> Noise-line bands, 2F &ge; 143 (33)</span>
+        <span class="legend-item"><span class="swatch swatch-inj"></span> Subtracted test signal (P10, P11, P05, P03)</span>
+        <span class="legend-item"><span class="swatch swatch-line"></span> 2F = 143</span>
+        <span class="legend-item"><span class="swatch swatch-noise"></span> Calculated noise max ~136</span>
+      </div>
+
+      <div class="plot-stage" id="scatter-stage">
+        <div class="plot-tooltip" id="scatter-tooltip"></div>
+      </div>
+      <p class="figure-caption">
+        Fig. 1 — Loudest candidate <i>2F</i> against source frequency for all 538 bands (referenced to the Sun&rsquo;s
+        centre-of-mass frame at GPS 1378822604). Hover any point for band details, or click to jump to its row in the table below.
+      </p>
+    </section>
+
+    <section class="figure-block wide">
+      <div class="figure-head">
+        <h3 class="figure-title">Loudest <i>2F</i> across sky patches</h3>
+        <div class="figure-controls">
+          <label class="check-label">
+            <input type="checkbox" id="hist-toggle-quiet" checked> 505 quiet bands
+          </label>
+          <label class="check-label">
+            <input type="checkbox" id="hist-toggle-loud" checked> 33 loud bands
+          </label>
+          <div class="seg-group" role="group" aria-label="Histogram range">
+            <button type="button" class="seg-btn is-active" data-hist-mode="full">Full tail</button>
+            <button type="button" class="seg-btn" data-hist-mode="bulk">88–260</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-legend">
+        <span class="legend-item"><span class="swatch-bar-quiet"></span> 505 quiet bands</span>
+        <span class="legend-item"><span class="swatch-bar-loud"></span> 33 loud bands</span>
+        <span class="legend-item"><span class="swatch swatch-line"></span> 2F = 143</span>
+      </div>
+
+      <div class="plot-stage" id="hist-stage">
+        <div class="plot-tooltip" id="hist-tooltip"></div>
+      </div>
+      <p class="figure-caption">
+        Fig. 2 — Count of sky patches by their loudest <i>2F</i> in steps of 1 (logarithmic count axis; bins with count 1
+        rise from the 0.5 baseline). Another <span id="hist-missing-count">858,794</span> sky patches kept no candidate
+        and are not shown.
+      </p>
+    </section>
+
+    <section class="prose">
+      <h2>Limits and conventions</h2>
+      <ul class="plain-list">
+        <li>The two follow-up checks (comparing H1 against L1 and searching with the data played backwards) have not been done yet.</li>
+        <li>In <span id="limits-buf-all">25</span> sky patches (28.3 to 28.5 Hz and 37.9 to 38.1 Hz) the buffer was full in all 16 runs, and in <span id="limits-buf-some">32,627</span> more patches in some runs, so a weak signal in those patches could have been missed.</li>
+        <li>No sensitivity in strain has been worked out yet.</li>
+        <li>All frequencies are source frequencies at the Sun&rsquo;s centre-of-mass frame, at GPS time 1378822604 (the middle of the run).</li>
+        <li>A few candidates have a spin-down slightly outside the searched range. This is expected, since sky position and spin-down can partly make up for each other.</li>
+        <li>Sky positions reported for detector noise lines have no meaning as places on the sky.</li>
+        <li>This is work in progress and has not been peer reviewed.</li>
+      </ul>
+    </section>
+
+    <section class="wide">
+      <h2>All 538 bands</h2>
+
+      <div class="table-toolbar">
+        <div class="filter-tabs" role="group" aria-label="Filter bands">
+          <button type="button" class="tab-btn is-active" data-band-filter="all">All<span class="tab-count"> (538)</span></button>
+          <button type="button" class="tab-btn" data-band-filter="loud">2F &ge; 143<span class="tab-count"> (33)</span></button>
+          <button type="button" class="tab-btn" data-band-filter="quiet">Quiet<span class="tab-count"> (505)</span></button>
+          <button type="button" class="tab-btn" data-band-filter="full_all">Full buffer, all 16<span class="tab-count"> (2)</span></button>
+          <button type="button" class="tab-btn" data-band-filter="full_some">Full buffer, &ge;1<span class="tab-count"></span></button>
+          <button type="button" class="tab-btn" data-band-filter="hw_inj">Subtracted signal<span class="tab-count"> (4)</span></button>
+        </div>
+
+        <div class="toolbar-right">
+          <label class="check-label" title="Noise-line sky positions have no meaning as places on the sky">
+            <input type="checkbox" id="toggle-radec"> RA / Dec
+          </label>
+          <input type="search" id="bands-search" class="search-input" placeholder="Band #, frequency, P05, note&hellip;" aria-label="Filter bands">
+        </div>
+      </div>
+
+      <div class="table-meta">
+        <span id="bands-count-label">538 bands</span>
+        <span>Click a column header to sort &middot; <a href="data/bands.csv">bands.csv</a></span>
+      </div>
+
+      <div class="table-wrap bands-scroll">
+        <table class="data-table" id="bands-table">
+          <thead>
+            <tr>
+              <th class="num sortable" data-sort-key="band">Band<span class="sort-arrow">▲</span></th>
+              <th class="num sortable" data-sort-key="freq_from_hz">Range (Hz)<span class="sort-arrow"></span></th>
+              <th class="num sortable" data-sort-key="sky_patches">Patches<span class="sort-arrow"></span></th>
+              <th class="num sortable" data-sort-key="patch_radius_deg">Radius (&deg;)<span class="sort-arrow"></span></th>
+              <th class="num sortable" data-sort-key="loudest_2f">Loudest 2F<span class="sort-arrow"></span></th>
+              <th class="num sortable" data-sort-key="loudest_freq_hz">Freq (Hz)<span class="sort-arrow"></span></th>
+              <th class="num sortable" data-sort-key="loudest_fdot_hz_per_s">Spin-down (Hz/s)<span class="sort-arrow"></span></th>
+              <th class="num sortable col-radec is-hidden" data-sort-key="loudest_ra_deg">RA (&deg;)<span class="sort-arrow"></span></th>
+              <th class="num sortable col-radec is-hidden" data-sort-key="loudest_dec_deg">Dec (&deg;)<span class="sort-arrow"></span></th>
+              <th class="num sortable" data-sort-key="loudest_ecliptic_lat_deg">Ecl. lat (&deg;)<span class="sort-arrow"></span></th>
+              <th class="num sortable" data-sort-key="loudest_found_in_runs">Runs<span class="sort-arrow"></span></th>
+              <th class="num sortable" data-sort-key="patches_2f_ge_143">Patches &ge;143<span class="sort-arrow"></span></th>
+              <th class="num sortable" data-sort-key="sources_2f_ge_143">Sources &ge;143<span class="sort-arrow"></span></th>
+              <th class="num sortable" data-sort-key="patches_buffer_full_in_some_run">Buf. full (&ge;1)<span class="sort-arrow"></span></th>
+              <th class="num sortable" data-sort-key="patches_buffer_full_in_all_runs">Buf. full (16)<span class="sort-arrow"></span></th>
+              <th class="sortable" data-sort-key="subtracted_hardware_injection">Subtracted<span class="sort-arrow"></span></th>
+              <th class="sortable" data-sort-key="note">Note<span class="sort-arrow"></span></th>
+            </tr>
+          </thead>
+          <tbody id="bands-tbody">
+            <tr><td colspan="17">Loading bands&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>O4a continuous gravitational-wave pilot search</span>
+      <span>This is work in progress and has not been peer reviewed · <span data-update-badge>Update 3 · 2026-12-27</span></span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "bands": 538,
+  "freq_from_hz": 20.0,
+  "freq_to_hz": 110.0906,
+  "sky_patches": 4728176,
+  "runs": 75650816,
+  "failed_patches": 0,
+  "candidates_kept": 60093310,
+  "sources": 6829557,
+  "bands_2f_ge_143": 33,
+  "bands_quiet": 505,
+  "patches_2f_ge_143": 1087,
+  "patches_without_candidate": 858794,
+  "patches_buffer_full_in_some_run": 32652,
+  "patches_buffer_full_in_all_runs": 25,
+  "loudest_2f": 632.1,
+  "gpu_hours": 2301,
+  "wall_clock_hours": 17.2,
+  "start": "2026-12-26",
+  "end": "2026-12-27"
+}

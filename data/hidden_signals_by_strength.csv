@@ -1,0 +1,11 @@
+expected_2f_from,expected_2f_to,signals,found_hidden_in_raw_data,found_added_after_cleaning_same_snr,found_added_after_cleaning_full_strength,found_without_signals
+0,60,92,0,0,7,0
+60,90,18,1,1,6,0
+90,110,17,5,5,9,0
+110,130,35,9,12,18,0
+130,150,108,58,59,70,0
+150,170,216,172,174,177,0
+170,200,157,142,142,142,0
+200,250,183,173,174,176,0
+250,400,183,182,182,182,0
+400,inf,1,1,1,1,0
