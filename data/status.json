@@ -1,12 +1,12 @@
 {
-  "update": 3,
-  "date": "2026-12-27",
-  "headline": "Pilot search from 20 to 110 Hz complete. Candidates are not yet checked.",
+  "update": 4,
+  "date": "2026-12-28",
+  "headline": "Pilot search from 20 to 110 Hz complete. The check of the candidates has begun.",
   "stages": [
     {"name": "Cleaning of the LIGO data", "state": "done", "text": "Both detectors, all of O4a, 20 to 110 Hz."},
     {"name": "Search program", "state": "done", "text": "Runs on GPUs and handles real data with gaps, noise lines and test signals."},
     {"name": "Pilot search, 20 to 110 Hz", "state": "done", "text": "538 bands and 4,728,176 sky patches, none failed."},
-    {"name": "Check of the candidates", "state": "next", "text": "Planned: a comparison of the two detectors, and the same search with the data played backwards."},
+    {"name": "Check of the candidates", "state": "next", "text": "The comparison of the two detectors has been run and is in review. Planned: the same search with the data played backwards."},
     {"name": "Search above 110 Hz", "state": "later", "text": "Only after a test with weak signals hidden in real data at those frequencies."}
   ],
   "result": "505 of 538 bands have no candidate at or above 2F = 143. In the other 33 the loud candidates look like detector noise lines.",

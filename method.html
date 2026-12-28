@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Method — O4a Continuous-Wave Search</title>
+  <title>Method — All-Sky Continuous-Wave Search</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="method">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-title" href="index.html">O4a Continuous-Wave Search</a>
+      <a class="brand-title" href="index.html">All-Sky Continuous-Wave Search</a>
       <div class="header-right">
         <nav class="site-nav" aria-label="Primary">
           <a href="index.html">Overview</a>
@@ -20,7 +20,7 @@
           <a href="tests.html">Tests</a>
           <a href="credits.html">Data</a>
         </nav>
-        <span class="update-meta" data-update-badge>Update 3 · 2026-12-27</span>
+        <span class="update-meta" data-update-badge>Update 4 · 2026-12-28</span>
       </div>
     </div>
   </header>
@@ -29,8 +29,9 @@
     <header class="page-header">
       <h1>How the search works</h1>
       <p class="lead">
-        A fully coherent search over 246 days cannot evaluate every fine template across the whole sky at once.
-        Instead, the search builds up coherence one 2-day piece at a time, discarding low-scoring branches along the way.
+        A fully coherent search over months or years of data cannot evaluate every fine template across the
+        whole sky at once. Instead, the search builds up coherence one 2-day piece at a time, discarding
+        low-scoring branches along the way.
       </p>
     </header>
 
@@ -62,11 +63,11 @@
           <div>
             <div class="step-title">Search with pruning</div>
             <p>
-              The 246-day run is cut into 123 pieces of 2 days. A run starts with one piece, tries all
-              possible signals on a coarse grid, adds the next piece, drops possibilities whose score falls
-              below the grid threshold, refines the survivors, and continues until all 123 pieces are in.
-              Each sky patch is searched 16 times from different starting pieces, because a signal can be
-              lost in one run by bad luck and survive in another.
+              An observing run is cut into 2-day pieces (123 pieces for the 246-day O4a dataset). A run starts
+              with one piece, tries all possible signals on a coarse grid, adds the next piece, drops
+              possibilities whose score falls below the grid threshold, refines the survivors, and continues
+              until all pieces are in. Each sky patch is searched 16 times from different starting pieces,
+              because a signal can be lost in one run by bad luck and survive in another.
             </p>
           </div>
         </li>
@@ -83,9 +84,10 @@
 
       <div class="prose">
         <p>
-          Two follow-up checks are planned after candidate grouping and are not built yet: checking whether
-          a source appears in both detectors with matching strength, and running the same search with the data
-          played backwards, where a real astrophysical signal no longer looks like one.
+          Two follow-up checks follow candidate grouping: comparing whether a source appears in both
+          detectors with matching strength (run and currently in review for the 20–110 Hz O4a candidates),
+          and running the same search with the data played backwards, where a real astrophysical signal
+          no longer looks like one (planned).
         </p>
       </div>
     </section>
@@ -196,20 +198,20 @@
           <dd>
             The score of a candidate, measuring how much better the data fit with a signal than without.
             Pure noise gives 4 on average at a single point. Because so many points are tried, noise alone
-            is expected to exceed about 136 once somewhere in the whole pilot (calculated).
+            is expected to exceed about 136 once across the 20–110 Hz O4a search (calculated).
           </dd>
         </div>
         <div class="term-row">
           <dt>143</dt>
           <dd>
-            The <i>2F</i> that the pilot was designed for. Candidates at or above 143 are inspected first.
+            The target <i>2F</i> for the 20–110 Hz O4a run. Candidates at or above 143 are inspected first.
           </dd>
         </div>
         <div class="term-row">
           <dt>Sky patch</dt>
           <dd>
             A small round piece of the sky searched at once. The patches overlap to cover the whole sky,
-            with radius 5.0&deg; at 20 Hz shrinking to 0.9&deg; at 110 Hz.
+            with radius scaling inversely with frequency (5.0&deg; at 20 Hz shrinking to 0.9&deg; at 110 Hz).
           </dd>
         </div>
         <div class="term-row">
@@ -232,8 +234,8 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>O4a continuous gravitational-wave pilot search</span>
-      <span>This is work in progress and has not been peer reviewed · <span data-update-badge>Update 3 · 2026-12-27</span></span>
+      <span>All-sky continuous gravitational-wave search</span>
+      <span>This is work in progress and has not been peer reviewed · <span data-update-badge>Update 4 · 2026-12-28</span></span>
     </div>
   </footer>
 

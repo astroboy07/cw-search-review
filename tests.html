@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Tests — O4a Continuous-Wave Search</title>
+  <title>Tests — All-Sky Continuous-Wave Search</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="tests">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-title" href="index.html">O4a Continuous-Wave Search</a>
+      <a class="brand-title" href="index.html">All-Sky Continuous-Wave Search</a>
       <div class="header-right">
         <nav class="site-nav" aria-label="Primary">
           <a href="index.html">Overview</a>
@@ -20,7 +20,7 @@
           <a href="tests.html" aria-current="page">Tests</a>
           <a href="credits.html">Data</a>
         </nav>
-        <span class="update-meta" data-update-badge>Update 3 · 2026-12-27</span>
+        <span class="update-meta" data-update-badge>Update 4 · 2026-12-28</span>
       </div>
     </div>
   </header>
@@ -29,7 +29,7 @@
     <header class="page-header">
       <h1>Signal-recovery tests</h1>
       <p class="lead">
-        Two tests check the search on real O4a data: LIGO&rsquo;s four hardware injections in the pilot range,
+        Two tests check the search on real O4a data: LIGO&rsquo;s four hardware injections in the 20–110 Hz range,
         and 1,010 weak artificial signals hidden in the raw data before cleaning.
       </p>
     </header>
@@ -39,7 +39,7 @@
       <h2>LIGO hardware injections (P10, P11, P05, P03)</h2>
       <p>
         LIGO adds known artificial continuous-wave signals by moving the detector mirrors. Four of them fall in
-        the pilot range (P10, P11, P05, P03) and are subtracted during band preparation for the main search.
+        the 20–110 Hz range (P10, P11, P05, P03) and are subtracted during band preparation for the main search.
       </p>
       <p>
         In a separate test, the four signals were left in the data and the search was run on the one or two sky
@@ -116,14 +116,14 @@
     <section class="prose">
       <h2>Hidden weak signals in real data</h2>
       <p>
-        Before running the pilot we asked whether our own data cleaning destroys weak signals. To test this,
+        Before running the O4a search we asked whether our own data cleaning destroys weak signals. To test this,
         1,010 artificial signals were hidden in the real raw O4a data across 26 frequency bands between 20 and
         110 Hz, taken through the full cleaning steps, and searched for like the real data.
       </p>
       <div class="scope-note">
         <p>
           Many of the 26 bands were chosen because they are difficult (near detector lines or raised noise), so
-          <strong>this is not an average over the pilot</strong>. As above, the search looked only at the sky
+          <strong>this is not an average over the 20–110 Hz search</strong>. As above, the search looked only at the sky
           patch around each signal, blind inside it (not an all-sky search). Real data above 110 Hz have not
           been tested yet.
         </p>
@@ -198,8 +198,8 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>O4a continuous gravitational-wave pilot search</span>
-      <span>This is work in progress and has not been peer reviewed · <span data-update-badge>Update 3 · 2026-12-27</span></span>
+      <span>All-sky continuous gravitational-wave search</span>
+      <span>This is work in progress and has not been peer reviewed · <span data-update-badge>Update 4 · 2026-12-28</span></span>
     </div>
   </footer>
 

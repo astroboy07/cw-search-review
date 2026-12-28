@@ -1,6 +1,6 @@
-# O4a Continuous-Wave Search — Pilot Review (20–110 Hz)
+# All-Sky Continuous-Wave Search
 
-Review site and summary tables for a fully coherent all-sky search for continuous gravitational waves in public LIGO O4a data (Hanford H1 and Livingston L1, 246 days).
+Review site and summary tables for fully coherent all-sky searches for continuous gravitational waves in public LIGO data. The program targets the 20–1500 Hz regime across full O4a and longer (>1 year) LIGO datasets; current tables cover the completed 20–110 Hz O4a run (Hanford H1 and Livingston L1, 246 days).
 
 **Review site:** [cw-search-review.cw-search.workers.dev](https://cw-search-review.cw-search.workers.dev)
 
@@ -8,18 +8,19 @@ Review site and summary tables for a fully coherent all-sky search for continuou
 
 ---
 
-## Pilot overview
+## Current run (O4a, 20–110 Hz)
 
 | | |
 | --- | --- |
 | Data | Public LIGO strain data from GWOSC: Hanford (H1) and Livingston (L1), all of observing run O4a (246 days) |
 | Range | 20 to 110 Hz; spin-down −3×10⁻¹⁰ to +1×10⁻¹¹ Hz/s (Solar System barycentre, GPS 1378822604) |
 | Coverage | 538 frequency bands and 4,728,176 overlapping sky patches (0 failed, no gaps) |
-| First look | 505 bands have no candidate at or above *2F* = 143; in the remaining 33 bands, the loud candidates look like detector noise lines (follow-up checks still to come) |
+| First look | 505 bands have no candidate at or above *2F* = 143; in the remaining 33 bands, the loud candidates look like detector noise lines |
+| Follow-up | Comparison of the two detectors has been run and is in review; time-reversed search is planned |
 | Compute | 2,301 GPU-hours; 17.2 hours wall-clock on NVIDIA L40S and H200 GPUs (26–27 December 2026) |
 | Software | [`strainer`](https://github.com/astroboy07/strainer) (data cleaning and band splitting) and `rustyprune` (Rust and CUDA pruning search) |
 
-The pilot search is complete. At first look all loud candidates look like detector noise; the two follow-up checks (comparing H1 against L1 and running the same search with the data played backwards) have not been done yet, and no strain sensitivity has been worked out yet.
+At first look all loud candidates in the 20–110 Hz run look like detector noise. The checks that would confirm this are not finished, and no sensitivity in strain has been worked out yet.
 
 ---
 
@@ -29,11 +30,11 @@ This repository contains the static HTML/CSS/JS review site and its summary tabl
 
 | Path | Contents |
 | --- | --- |
-| `index.html` | Overview of the search, current status, and pilot parameters |
-| `status.html` | Search stages, update number/date, and full pilot totals |
+| `index.html` | Overview of the search, current status, and run parameters |
+| `status.html` | Search stages, update number/date, and run totals |
 | `method.html` | Four-step overview of the search, pruning schematic, and definitions |
 | `results.html` | Interactive band scatter plot, logarithmic patch *2F* histogram, limits, and sortable 538-band table |
-| `tests.html` | Recovery of LIGO's four in-range hardware injections and the hidden weak-signal test in real data |
+| `tests.html` | Recovery of LIGO's four hardware injections in 20–110 Hz and the hidden weak-signal test in real data |
 | `credits.html` | GWOSC acknowledgement, open-data references, software links, and data downloads |
 | `assets/` | Stylesheet (`style.css`) and client-side plotting/table script (`app.js`) |
 
@@ -42,12 +43,12 @@ This repository contains the static HTML/CSS/JS review site and its summary tabl
 | File | Description |
 | --- | --- |
 | `data/status.json` | Current update number, date, headline, and search stages |
-| `data/pilot_totals.json` | Overall totals for the 20–110 Hz pilot run |
+| `data/pilot_totals.json` | Overall totals for the completed 20–110 Hz O4a run |
 | `data/bands.csv` | Per-band summary across all 538 frequency bands (ranges, sky patches, loudest candidate, full-buffer counts, subtracted hardware injection, notes) |
 | `data/patch_histogram.csv` | Loudest-*2F* histogram across sky patches in steps of 1, separating the 505 quiet bands and 33 loud bands (858,794 patches kept no candidate and are omitted) |
 | `data/hardware_injections.csv` | Blind-in-patch recovery of the four in-range LIGO hardware injections (`P10`, `P11`, `P05`, `P03`); searched only the one or two sky patches around each signal, not all-sky |
 | `data/hidden_signals_by_strength.csv` | Recovery counts grouped by expected *2F* bin for 1,010 artificial weak signals hidden in real raw O4a data before cleaning across 26 bands |
-| `data/hidden_signals.csv` | Per-signal outcomes for the 1,010 hidden weak test signals (many bands were chosen near lines or raised noise, so this is not an average over the pilot; searched blind inside the patch around each signal, not all-sky) |
+| `data/hidden_signals.csv` | Per-signal outcomes for the 1,010 hidden weak test signals (many bands were chosen near lines or raised noise, so this is not an average over the 20–110 Hz search; searched blind inside the patch around each signal, not all-sky) |
 
 ---
 
