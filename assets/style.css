@@ -164,13 +164,6 @@ th.num,
   background: var(--ink);
 }
 
-.update-meta {
-  font-size: 0.79rem;
-  color: var(--subtle);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
 /* Layout & Typography */
 .container {
   max-width: 1040px;
@@ -921,8 +914,9 @@ th.sortable.is-sorted .sort-arrow {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.4rem 1.5rem;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   color: var(--subtle);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Responsive */

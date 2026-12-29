@@ -16,7 +16,7 @@ Review site and summary tables for fully coherent all-sky searches for continuou
 | Range | 20 to 110 Hz; spin-down −3×10⁻¹⁰ to +1×10⁻¹¹ Hz/s (Solar System barycentre, GPS 1378822604) |
 | Coverage | 538 frequency bands and 4,728,176 overlapping sky patches (0 failed, no gaps) |
 | First look | 505 bands have no candidate at or above *2F* = 143; in the remaining 33 bands, the loud candidates look like detector noise lines |
-| Follow-up | Comparison of the two detectors has been run and is in review; time-reversed search is planned |
+| Follow-up | Both follow-up checks have been run (two-detector comparison, and backwards-time search on 76 of 538 bands); numbers in review |
 | Compute | 2,301 GPU-hours; 17.2 hours wall-clock on NVIDIA L40S and H200 GPUs (26–27 December 2026) |
 | Software | [`strainer`](https://github.com/astroboy07/strainer) (data cleaning and band splitting) and `rustyprune` (Rust and CUDA pruning search) |
 

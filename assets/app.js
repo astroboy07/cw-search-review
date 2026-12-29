@@ -173,7 +173,6 @@
       if (node) node.textContent = text;
     };
 
-    setText('status-kicker', `Update ${status.update} · ${status.date}`);
     setText('status-headline', status.headline);
     setText('status-result', status.result);
 
