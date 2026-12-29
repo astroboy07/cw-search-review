@@ -101,9 +101,10 @@
   }
 
   function applyHeaderStatus(status) {
-    const text = `Update ${status.update} · ${status.date}`;
+    const text = `Last updated on ${status.date}`;
     document.querySelectorAll('[data-update-badge]').forEach((node) => {
       node.textContent = text;
+      node.dataset.updateNumber = String(status.update);
     });
   }
 
